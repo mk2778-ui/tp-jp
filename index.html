@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>J-Typing & Translate Practice</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
+    <!-- Kuroshiro & Kuromoji for Kanji to Hiragana -->
+    <script src="https://cdn.jsdelivr.net/npm/kuroshiro@1.2.0/dist/kuroshiro.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/kuroshiro-analyzer-kuromoji@1.1.0/dist/kuroshiro-analyzer-kuromoji.min.js"></script>
+</head>
+<body class="apple-style">
+    <div id="app" class="container">
+        <!-- View 1: Setup -->
+        <section id="setup-view" class="view active">
+            <div class="glass-card main-card">
+                <h1>일본어 기사 타자 연습</h1>
+                <p class="subtitle">기사를 붙여넣고 공부를 시작하세요</p>
+                
+                <div class="input-group">
+                    <label for="article-input">일본어 기사</label>
+                    <textarea id="article-input" placeholder="여기에 일본어 기사를 붙여넣으세요..."></textarea>
+                </div>
+
+
+
+                <button id="start-btn" class="primary-btn">연습 시작하기</button>
+            </div>
+        </section>
+
+        <!-- View 2: Practice -->
+        <section id="practice-view" class="view">
+            <div class="practice-header">
+                <button id="back-btn" class="icon-btn">←</button>
+                <div class="progress-bar-container">
+                    <div id="progress-bar" class="progress-bar"></div>
+                </div>
+                <div id="progress-text">0 / 0</div>
+            </div>
+
+            <div class="practice-grid">
+                <!-- Left: Typing Area -->
+                <div class="typing-container glass-card">
+                    <div class="typing-header">
+                        <span class="label">입력</span>
+                    </div>
+                    <div id="display-area" class="display-area">
+                        <!-- User's typing will be rendered here with highlighting -->
+                        <div id="target-text-container" class="target-text"></div>
+                        <div id="user-text-container" class="user-text"></div>
+                    </div>
+                    <!-- Hidden real input for IME support -->
+                    <textarea id="hidden-input" autocomplete="off" autofocus></textarea>
+                    
+
+                </div>
+
+                <!-- Right: Reference & Stats -->
+                <div class="reference-container glass-card">
+                    <div class="typing-header">
+                        <span class="label">예시 문장</span>
+                    </div>
+                    <div id="reference-sentence" class="reference-sentence">
+                        문장을 불러오는 중...
+                    </div>
+                    <div id="reading-hint" class="reading-hint"></div>
+                    
+                    <div class="stats-card">
+                        <div class="stat">
+                            <span class="stat-label">정확도</span>
+                            <span id="accuracy-stat" class="stat-value">100%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div id="loading-overlay" class="overlay hidden">
+            <div class="loader"></div>
+            <p>데이터를 처리 중입니다...</p>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
